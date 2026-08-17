@@ -1,0 +1,176 @@
+{%- comment -%}
+  Purelane — Combos section
+  Corresponds to reference #combos / .comborail (Best-Selling Combos).
+
+  Each combo is modeled as a real Shopify product (a bundle product),
+  pulled from a merchant-selected collection — same pattern as
+  product-shelf.liquid. We reuse Dawn's own card-product snippet for
+  image, title, price, compare-at price, rating, and Add to cart, so
+  none of that logic is duplicated here.
+
+  This section adds only:
+  - the horizontal scroll-snap rail wrapper
+  - a "Save ₹X" badge, computed live from the product's own
+    price/compare_at_price (no hardcoded prices)
+  - an optional "Includes" caption line, read from a product metafield
+    (namespace: purelane, key: combo_includes) IF one has been created
+    in the store's admin. If that metafield doesn't exist yet, this
+    line is simply skipped — nothing breaks, nothing is invented.
+
+  NOTE FOR LATER: the reference's stacked multi-product thumbnail
+  visual (2-3 overlapping bottle images per card) needs a proper
+  product-reference-list metafield or metaobject, which requires a
+  real Shopify store to set up. That's intentionally deferred — see
+  the blueprint's Combos data-model section.
+{%- endcomment -%}
+
+{{ 'section-combos.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="combos"
+  class="purelane-combos"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  {% if section.settings.heading != blank %}aria-labelledby="purelane-combos-heading-{{ section.id }}"{% endif %}
+>
+  <div class="purelane-combos__inner">
+
+    {%- if section.settings.kicker != blank or section.settings.heading != blank -%}
+      <div class="purelane-combos__head">
+        {%- if section.settings.kicker != blank -%}
+          <p class="purelane-combos__kicker">{{ section.settings.kicker }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="purelane-combos__heading" id="purelane-combos-heading-{{ section.id }}">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.collection == blank -%}
+
+      {%- if request.design_mode -%}
+        <div class="purelane-combos__empty">
+          Select a collection in the section settings to display combos here.
+        </div>
+      {%- endif -%}
+
+    {%- else -%}
+
+      {%- assign combos_collection = section.settings.collection -%}
+
+      {%- if combos_collection.products.size == 0 -%}
+
+        {%- if request.design_mode -%}
+          <div class="purelane-combos__empty">
+            The selected collection has no products yet.
+          </div>
+        {%- endif -%}
+
+      {%- else -%}
+
+        <p class="purelane-combos__swipe-hint" aria-hidden="true">Swipe to explore</p>
+
+        <ul class="purelane-combos__rail" role="list" aria-label="{{ section.settings.heading | default: 'Combos' }}">
+          {%- for product in combos_collection.products limit: section.settings.products_to_show -%}
+
+            {%- comment -%} Compute savings badge from real price data {%- endcomment -%}
+            {%- assign show_savings = false -%}
+            {%- if product.compare_at_price > product.price -%}
+              {%- assign show_savings = true -%}
+              {%- assign savings_amount = product.compare_at_price | minus: product.price -%}
+            {%- endif -%}
+
+            <li class="purelane-combos__item">
+              {%- if show_savings -%}
+                <span class="purelane-combos__badge">Save {{ savings_amount | money }}</span>
+              {%- endif -%}
+
+              {%- render 'card-product',
+                card_product: product,
+                media_aspect_ratio: 'square',
+                show_rating: true,
+                quick_add: 'standard',
+                section_id: section.id
+              -%}
+
+              {%- if product.metafields.purelane.combo_includes != blank -%}
+                <p class="purelane-combos__includes">
+                  Includes: {{ product.metafields.purelane.combo_includes }}
+                </p>
+              {%- endif -%}
+            </li>
+
+          {%- endfor -%}
+        </ul>
+
+      {%- endif -%}
+
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Combos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker text",
+      "default": "Save more together"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best-Selling Combos"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Combos collection",
+      "info": "Products shown here should be bundle/combo products, each with a compare-at price set to show savings."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Number of combos",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Combos"
+    }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,117 @@
 {
   "sections": {
+    "hero": {
+      "type": "hero-rotator",
+      "settings": {
+        "heading_line_1": "Clean",
+        "heading_line_2": "That",
+        "heading_line_3": "Lasts",
+        "lede": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "primary_cta_label": "Shop now",
+        "primary_cta_link": "#shop",
+        "secondary_cta_label": "How it works",
+        "secondary_cta_link": "#how",
+        "badge_1_line_1": "Plant",
+        "badge_1_line_2": "powered",
+        "badge_2_line_1": "Safe for",
+        "badge_2_line_2": "kids & pets",
+        "badge_3_line_1": "Zero harsh",
+        "badge_3_line_2": "chemicals",
+        "mobile_badge_1": "Plant powered",
+        "mobile_badge_2": "Kids & pet safe",
+        "mobile_badge_3": "Zero harsh chem",
+        "slide1_label": "Single bottle",
+        "slide1_price": "₹200",
+        "slide1_compare_price": "₹299",
+        "slide1_discount": "33% off",
+        "slide2_label": "Any 2 products",
+        "slide2_price": "₹349",
+        "slide2_compare_price": "₹598",
+        "slide2_discount": "Save ₹249",
+        "slide3_label": "Any 3 products",
+        "slide3_price": "₹499",
+        "slide3_compare_price": "₹897",
+        "slide3_discount": "Save ₹398"
+      }
+    },
+    "product_shelf": {
+      "type": "product-shelf",
+      "settings": {
+        "kicker": "Loved by thousands",
+        "heading": "Our Bestsellers",
+        "products_to_show": 4,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "combos": {
+      "type": "combos",
+      "settings": {
+        "kicker": "Save more together",
+        "heading": "Best-Selling Combos",
+        "products_to_show": 5,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "bundle_tiers": {
+      "type": "bundle-tiers",
+      "settings": {
+        "kicker": "Build your bundle",
+        "heading": "One box. Every room.",
+        "lede": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way.",
+        "padding_top": 60,
+        "padding_bottom": 60
+      },
+      "blocks": {
+        "tier-1": {
+          "type": "tier",
+          "settings": {
+            "tag": "Starter",
+            "best": false,
+            "quantity": "2",
+            "price": "₹349",
+            "compare_price": "₹598",
+            "per_product_note": "Flat ₹174 per product",
+            "feature_1": "Pick any two products",
+            "feature_2": "Free shipping across India",
+            "feature_3": "",
+            "cta_label": "Build this box"
+          }
+        },
+        "tier-2": {
+          "type": "tier",
+          "settings": {
+            "tag": "Most popular",
+            "best": true,
+            "quantity": "3",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "per_product_note": "Flat ₹166 per product",
+            "feature_1": "Pick any three products",
+            "feature_2": "Covers kitchen and laundry",
+            "feature_3": "Free shipping across India",
+            "cta_label": "Build this box"
+          }
+        },
+        "tier-3": {
+          "type": "tier",
+          "settings": {
+            "tag": "Whole home",
+            "best": false,
+            "quantity": "5",
+            "price": "₹799",
+            "compare_price": "₹1495",
+            "per_product_note": "Flat ₹160 per product",
+            "feature_1": "Pick any five products",
+            "feature_2": "Every room in one order",
+            "feature_3": "Free shipping across India",
+            "cta_label": "Build this box"
+          }
+        }
+      },
+      "block_order": ["tier-1", "tier-2", "tier-3"]
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -69,6 +181,10 @@
     }
   },
   "order": [
+    "hero",
+    "product_shelf",
+    "combos",
+    "bundle_tiers",
     "image_banner",
     "featured_collection"
   ]

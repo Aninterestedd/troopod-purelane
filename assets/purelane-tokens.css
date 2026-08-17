@@ -1,0 +1,41 @@
+/* =========================================================
+   Purelane brand tokens
+   ========================================================= */
+
+:root {
+  --purelane-ink: #f4f0fb;
+  --purelane-brand: #4b3a8f;
+  --purelane-brand-lt: #6b55b8;
+  --purelane-paper: #241a3d;
+  --purelane-paper-2: rgba(36, 26, 61, 0.78);
+  --purelane-paper-3: rgba(36, 26, 61, 0.56);
+  --purelane-accent: #b8701c;
+  --purelane-accent-2: #c9761d;
+  --purelane-surface: #17102b;
+  --purelane-glass-line: rgba(75, 58, 143, 0.16);
+  --purelane-radius: 26px;
+  --purelane-radius-sm: 16px;
+  --purelane-maxw: 1180px;
+  --purelane-section-y: 34px;
+  --purelane-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --purelane-section-y: 22px;
+  }
+}
+
+.purelane-header {
+  border-radius: 999px;
+  border: 1px solid var(--purelane-glass-line);
+}
+
+.purelane-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62),
+    rgba(214, 241, 221, 0.9)
+  );
+  border-top: 1px solid var(--purelane-glass-line);
+}
